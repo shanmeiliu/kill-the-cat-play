@@ -1,0 +1,23 @@
+name: Playtest feedback
+description: Share your experience with the first dungeon.
+title: "Playtest feedback: "
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for trying Kill the Cat! Your feedback is public. Share only what you're comfortable posting."
+  - type: textarea
+    id: enjoyed
+    attributes:
+      label: What did you enjoy?
+  - type: textarea
+    id: confusing
+    attributes:
+      label: Was anything confusing or difficult?
+  - type: textarea
+    id: ideas
+    attributes:
+      label: What would make the game more fun?
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and computer (optional)
