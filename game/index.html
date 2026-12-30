@@ -160,7 +160,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":32012415,"index-82ef606d7a6b322e.pck":25924408},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-82ef606d7a6b322e.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":32012415,"index-53a861b8d8b91fb1.pck":25924760},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-53a861b8d8b91fb1.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -169,7 +169,7 @@ const engine = new Engine(GODOT_CONFIG);
 	const statusProgress = document.getElementById('status-progress');
 	const statusNotice = document.getElementById('status-notice');
 
-	const chinese = /^zh/.test(navigator.language);
+	const chinese = /^zh/.test(new URLSearchParams(location.search).get('lang') || navigator.language);
 	const lines = chinese
 		? ['有人在烧水泡茶。', '有人在找第二个杯子。', '有人才没有很期待呢。', '嘘。有人来了。']
 		: ['Somebody is putting the kettle on.', 'Somebody is looking for the second cup.', 'Somebody is NOT excited.', 'Shh. Somebody is coming.'];

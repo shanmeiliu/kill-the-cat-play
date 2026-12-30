@@ -1,16 +1,19 @@
 const start = document.getElementById('start-game');
+const shell = document.getElementById('game-shell');
+// A page in another language asks for the game in that language.
+const game = () => `${shell.dataset.game || './game/index.html'}?build=${Date.now()}${shell.dataset.lang ? `&lang=${shell.dataset.lang}` : ''}`;
 start.addEventListener('click', () => {
   // On a tablet or phone the game gets the whole page.
   if (matchMedia('(pointer: coarse)').matches) {
-    location.href = `./game/index.html?build=${Date.now()}`;
+    location.href = game();
     return;
   }
   const frame = document.createElement('iframe');
-  frame.src = `./game/index.html?build=${Date.now()}`;
-  frame.title = 'Kill the Cat playable prototype';
+  frame.src = game();
+  frame.title = shell.dataset.title || 'Kill the Cat playable prototype';
   frame.allow = 'autoplay; fullscreen';
   frame.setAttribute('allowfullscreen', '');
-  document.getElementById('game-shell').replaceChildren(frame);
+  shell.replaceChildren(frame);
 });
 
 // A video only loads from YouTube once somebody presses play.
