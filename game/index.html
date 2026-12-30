@@ -26,55 +26,100 @@ body {
 	outline: none;
 }
 
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
-
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
+/* While the game is on its way: the castle at night. The lamp gets brighter as it comes. */
 #status {
-	background-color: #242424;
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background-color: #05061a;
 	display: flex;
-	flex-direction: column;
 	justify-content: center;
 	align-items: center;
 	visibility: hidden;
 }
 
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
+#night {
+	--wide: max(100vw, 150vh);
+	position: absolute;
+	top: 0;
+	left: calc((100vw - var(--wide)) * 0.3);
+	width: var(--wide);
+	height: calc(var(--wide) / 1.5);
+	background: url(index-night.jpg) 0 0 / 100% 100%;
 }
 
-#status-splash.show-image--false {
-	display: none;
+/* A tall screen looks at the tower and at her. */
+@media (orientation: portrait) {
+	#night { left: calc(50vw - var(--wide) * 0.33); }
 }
 
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
+#lit, #glow {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transition: opacity 0.8s;
+	background: url(index-night-lit.jpg) 0 0 / 100% 100%;
 }
 
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
+#glow {
+	inset: auto;
+	left: 24.1%;
+	top: 10.3%;
+	width: 26%;
+	aspect-ratio: 1;
+	transform: translate(-50%, -50%);
+	background: radial-gradient(closest-side, rgba(255, 205, 110, 0.6), rgba(255, 180, 80, 0.16) 45%, transparent);
+	animation: flicker 2.6s infinite;
 }
 
-#status-progress, #status-notice {
-	display: none;
+@keyframes flicker {
+	0%, 100% { scale: 1; }
+	30% { scale: 1.06; }
+	45% { scale: 0.97; }
+	70% { scale: 1.03; }
 }
+
+#below {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 22vh 1rem 7vh;
+	text-align: center;
+	background: linear-gradient(transparent, rgba(4, 5, 22, 0.94) 62%);
+	font-family: 'Open Sans', 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+}
+
+#said {
+	min-height: 1.6em;
+	font-size: clamp(16px, 2.6vh + 0.4vw, 25px);
+	font-style: italic;
+	color: #fff4dc;
+	transition: opacity 0.5s;
+}
+
+#said:lang(zh) { font-style: normal; }
 
 #status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
+	appearance: none;
+	-webkit-appearance: none;
+	display: block;
+	width: min(420px, 62vw);
+	height: 4px;
+	margin: 1.3rem auto 0.7rem;
+	border: 0;
+	border-radius: 2px;
+	overflow: hidden;
+	background: rgba(255, 244, 220, 0.16);
 }
+
+#status-progress::-webkit-progress-bar { background: rgba(255, 244, 220, 0.16); }
+#status-progress::-webkit-progress-value { background: #f3c869; }
+#status-progress::-moz-progress-bar { background: #f3c869; }
+
+#much { min-height: 1.4em; font-size: 12px; color: rgba(255, 244, 220, 0.6); }
+
+#status-notice { display: none; }
 
 #status-notice {
 	background-color: #5b3943;
@@ -104,14 +149,18 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
+			<div id="night"><div id="lit"></div><div id="glow"></div></div>
+			<div id="below">
+				<div id="said"></div>
+				<progress id="status-progress" value="0" max="1"></progress>
+				<div id="much"></div>
+			</div>
 			<div id="status-notice"></div>
 		</div>
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":32012415,"index-94c6ff8697baf75d.pck":57941192},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-94c6ff8697baf75d.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":32012415,"index-10117ea78bad7e30.pck":25922856},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-10117ea78bad7e30.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -119,6 +168,37 @@ const engine = new Engine(GODOT_CONFIG);
 	const statusOverlay = document.getElementById('status');
 	const statusProgress = document.getElementById('status-progress');
 	const statusNotice = document.getElementById('status-notice');
+
+	const chinese = /^zh/.test(navigator.language);
+	const lines = chinese
+		? ['有人在烧水泡茶。', '有人在找第二个杯子。', '有人才没有很期待呢。', '嘘。有人来了。']
+		: ['Somebody is putting the kettle on.', 'Somebody is looking for the second cup.', 'Somebody is NOT excited.', 'Shh. Somebody is coming.'];
+	const said = document.getElementById('said');
+	const much = document.getElementById('much');
+	let line = -1;
+
+	function arrived(current, total) {
+		const part = total > 0 ? Math.min(1, current / total) : 0;
+		statusProgress.value = part;
+		document.getElementById('lit').style.opacity = part;
+		document.getElementById('glow').style.opacity = part;
+		much.textContent = total > 0 ? Math.round(part * 100) + '%  ·  ' + (chinese ? '只有第一次要等这么久' : 'It is only this slow the first time') : '';
+		const now = part >= 1 ? 3 : Math.min(2, Math.floor(part * 3));
+		if (now !== line) {
+			said.style.opacity = line < 0 ? 1 : 0;
+			setTimeout(() => {
+				said.textContent = lines[now];
+				said.style.opacity = 1;
+			}, line < 0 ? 0 : 500);
+			line = now;
+		}
+	}
+
+	if (chinese) {
+		document.title = 'Acalanto';
+		said.lang = 'zh';
+	}
+	arrived(0, 0);
 
 	let initializing = true;
 	let statusMode = '';
@@ -133,7 +213,7 @@ const engine = new Engine(GODOT_CONFIG);
 			return;
 		}
 		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		document.getElementById('below').style.display = mode === 'progress' ? 'block' : 'none';
 		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
 		statusMode = mode;
 	}
@@ -201,13 +281,7 @@ const engine = new Engine(GODOT_CONFIG);
 		setStatusMode('progress');
 		engine.startGame({
 			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
+				arrived(current, total);
 			},
 		}).then(() => {
 			setStatusMode('hidden');
