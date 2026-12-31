@@ -160,7 +160,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":32012415,"index-53a861b8d8b91fb1.pck":25924760},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-53a861b8d8b91fb1.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":32012415,"index-ccf5db4d13f35cb6.pck":26048900},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-ccf5db4d13f35cb6.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -169,10 +169,14 @@ const engine = new Engine(GODOT_CONFIG);
 	const statusProgress = document.getElementById('status-progress');
 	const statusNotice = document.getElementById('status-notice');
 
-	const chinese = /^zh/.test(new URLSearchParams(location.search).get('lang') || navigator.language);
-	const lines = chinese
-		? ['有人在烧水泡茶。', '有人在找第二个杯子。', '有人才没有很期待呢。', '嘘。有人来了。']
-		: ['Somebody is putting the kettle on.', 'Somebody is looking for the second cup.', 'Somebody is NOT excited.', 'Shh. Somebody is coming.'];
+	const asked = (new URLSearchParams(location.search).get('lang') || navigator.language).slice(0, 2);
+	const words = {
+		en: ['Somebody is putting the kettle on.', 'Somebody is looking for the second cup.', 'Somebody is NOT excited.', 'Shh. Somebody is coming.', 'It is only this slow the first time'],
+		es: ['Alguien está calentando agua para el té.', 'Alguien busca la segunda taza.', 'Alguien NO está impaciente.', 'Shh. Viene alguien.', 'Solo tarda tanto la primera vez'],
+		zh: ['有人在烧水泡茶。', '有人在找第二个杯子。', '有人才没有很期待呢。', '嘘。有人来了。', '只有第一次要等这么久'],
+	};
+	const language = asked in words ? asked : 'en';
+	const lines = words[language];
 	const said = document.getElementById('said');
 	const much = document.getElementById('much');
 	let line = -1;
@@ -186,7 +190,7 @@ const engine = new Engine(GODOT_CONFIG);
 		statusProgress.value = part;
 		document.getElementById('lit').style.opacity = part;
 		document.getElementById('glow').style.opacity = part;
-		much.textContent = total > 0 ? Math.round(part * 100) + '%  ·  ' + (chinese ? '只有第一次要等这么久' : 'It is only this slow the first time') : '';
+		much.textContent = total > 0 ? Math.round(part * 100) + '%  ·  ' + lines[4] : '';
 		const now = part >= 1 ? 3 : Math.min(2, Math.floor(part * 3));
 		if (now !== line) {
 			said.style.opacity = line < 0 ? 1 : 0;
@@ -198,9 +202,9 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 	}
 
-	if (chinese) {
+	if (language !== 'en') {
 		document.title = 'Acalanto';
-		said.lang = 'zh';
+		said.lang = language;
 	}
 	arrived(0, 0);
 
