@@ -7,3 +7,7 @@ The prototype runs in a browser with WebAssembly and WebGL 2, on a computer, tab
 For feedback, please [open an issue](https://github.com/shanmeiliu/kill-the-cat-play/issues/new). GitHub sign-in is required.
 
 The `game/` files were exported with Godot 4.8 using the Web preset with threads and extension support disabled. The original project is maintained separately.
+
+## Copyright
+
+Copyright © 2026. **All rights reserved.** Playing, linking and showing the game are welcome. Copying or reusing the story, characters, pictures, music, voices or the game itself is not allowed without permission. The MIT licence in `licences/` belongs to the Godot Engine only. See [LICENSE.md](LICENSE.md).
