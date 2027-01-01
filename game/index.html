@@ -98,7 +98,7 @@ body {
 	transition: opacity 0.5s;
 }
 
-#said:lang(zh) { font-style: normal; }
+#said:lang(zh), #said:lang(ja) { font-style: normal; }
 
 #status-progress {
 	appearance: none;
@@ -160,7 +160,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":32012415,"index-40e498dbac6036c3.pck":32668180},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-40e498dbac6036c3.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":32012415,"index-1ca3a847c1fa91ad.pck":34498780},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-1ca3a847c1fa91ad.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -169,13 +169,16 @@ const engine = new Engine(GODOT_CONFIG);
 	const statusProgress = document.getElementById('status-progress');
 	const statusNotice = document.getElementById('status-notice');
 
-	const asked = (new URLSearchParams(location.search).get('lang') || navigator.language).slice(0, 2);
+	const asked = new URLSearchParams(location.search).get('lang') || navigator.language;
 	const words = {
 		en: ['Somebody is putting the kettle on.', 'Somebody is looking for the second cup.', 'Somebody is NOT excited.', 'Shh. Somebody is coming.', 'It is only this slow the first time'],
 		es: ['Alguien está calentando agua para el té.', 'Alguien busca la segunda taza.', 'Alguien NO está impaciente.', 'Shh. Viene alguien.', 'Solo tarda tanto la primera vez'],
 		zh: ['有人在烧水泡茶。', '有人在找第二个杯子。', '有人才没有很期待呢。', '嘘。有人来了。', '只有第一次要等这么久'],
+		zh_TW: ['有人在燒水泡茶。', '有人在找第二個杯子。', '有人才沒有很期待呢。', '噓。有人來了。', '只有第一次要等這麼久'],
+		ja: ['だれかが、お湯をわかしています。', 'だれかが、二つ目のカップを探しています。', 'だれかさんは、ぜんぜんわくわくなんてしていません。', 'しーっ。だれか来ます。', '時間がかかるのは、最初だけ'],
 	};
-	const language = asked in words ? asked : 'en';
+	const old = /^zh.*(hant|tw|hk|mo)/i.test(asked) ? 'zh_TW' : asked.slice(0, 2);
+	const language = old in words ? old : 'en';
 	const lines = words[language];
 	const said = document.getElementById('said');
 	const much = document.getElementById('much');
@@ -204,7 +207,7 @@ const engine = new Engine(GODOT_CONFIG);
 
 	if (language !== 'en') {
 		document.title = 'Acalanto';
-		said.lang = language;
+		said.lang = language.replace('_', '-');
 	}
 	arrived(0, 0);
 

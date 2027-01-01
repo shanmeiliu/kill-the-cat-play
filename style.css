@@ -5,7 +5,11 @@
 :lang(zh) h1, :lang(zh) h2, :lang(zh) h3 { font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif; letter-spacing: 0.02em; }
 :lang(zh) h1 { line-height: 1.22; font-size: clamp(44px, 5.6vw, 82px); }
 :lang(zh) h1 em { font-style: normal; font-family: inherit; }
-:lang(zh) p { text-wrap: pretty; }
+:lang(zh-Hant) { font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", system-ui, sans-serif; }
+:lang(ja) { font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", system-ui, sans-serif; }
+:lang(zh-Hant) h2, :lang(zh-Hant) h3 { font-family: "Songti TC", "Noto Serif CJK TC", "PMingLiU", serif; }
+:lang(ja) h2, :lang(ja) h3 { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; letter-spacing: 0.02em; }
+:lang(zh) p, :lang(ja) p { text-wrap: pretty; }
 :lang(zh) .game-placeholder p { text-wrap: balance; }
 
 /* The same moon for both of them (moon.jpg ends in #000837, and so does the page). */
@@ -40,3 +44,9 @@ body { overflow-x: clip; }
   .tale-words { font-size: 17px; margin-bottom: 46px; }
   .scenes { grid-template-columns: 1fr; gap: 34px; }
 }
+
+:lang(zh-Hant) .moon-tag, :lang(zh-Hant) .scenes figcaption { font-family: "Songti TC", "Noto Serif CJK TC", "PMingLiU", serif; }
+:lang(ja) .moon-tag, :lang(ja) .scenes figcaption { font-style: normal; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; }
+:lang(ja) .moon-tag { letter-spacing: .06em; }
+:lang(ja) .tale h2 { letter-spacing: .02em; }
+@media (max-width: 1000px) { .masthead { height: auto; min-height: 72px; flex-wrap: wrap; gap: 8px 22px; padding: 16px 0; } .links { flex-wrap: wrap; gap: 8px 18px; } .links a { padding: 4px 0; white-space: nowrap; } }
