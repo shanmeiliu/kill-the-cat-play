@@ -34,3 +34,8 @@ for (const film of document.querySelectorAll("a.film-frame")) {
     player.focus();
   });
 }
+
+// The list of languages folds up again when somebody clicks elsewhere, or presses Escape.
+const tongues = document.querySelector('.tongues');
+document.addEventListener('click', (event) => { if (tongues && !tongues.contains(event.target)) tongues.open = false; });
+document.addEventListener('keydown', (event) => { if (tongues && event.key === 'Escape') tongues.open = false; });

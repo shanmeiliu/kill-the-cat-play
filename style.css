@@ -50,3 +50,13 @@ body { overflow-x: clip; }
 :lang(ja) .moon-tag { letter-spacing: .06em; }
 :lang(ja) .tale h2 { letter-spacing: .02em; }
 @media (max-width: 1000px) { .masthead { height: auto; min-height: 72px; flex-wrap: wrap; gap: 8px 22px; padding: 16px 0; } .links { flex-wrap: wrap; gap: 8px 18px; } .links a { padding: 4px 0; white-space: nowrap; } }
+/* One small word for the language; the others fold out below it. */
+.tongues { position: relative; font-size: 13px; color: #e9d5c4; }
+.tongues summary { list-style: none; cursor: pointer; white-space: nowrap; padding: 6px 12px; border: 1px solid #ffffff33; border-radius: 999px; }
+.tongues summary::-webkit-details-marker { display: none; }
+.tongues summary::after { content: ""; display: inline-block; margin-left: 8px; vertical-align: 2px; border: 4px solid transparent; border-top-color: #f2c78b; border-bottom: 0; }
+.tongues summary:focus-visible { outline: 3px solid #f4c487; outline-offset: 3px; }
+.tongues div { position: absolute; z-index: 5; right: 0; top: calc(100% + 8px); min-width: 130px; padding: 6px; background: #101a33; border: 1px solid #ffffff2b; border-radius: 12px; box-shadow: 0 12px 40px #000a; }
+.links .tongues a { display: block; padding: 10px 12px; border-radius: 8px; }
+.tongues a:hover { background: #ffffff14; }
+@media (max-width: 1000px) { .masthead { flex-wrap: nowrap; } .links { flex-wrap: nowrap; } }
